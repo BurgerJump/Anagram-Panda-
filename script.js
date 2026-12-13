@@ -987,14 +987,16 @@ playSubmitSound();
 
 function submitBonusWord(word){
 
-  if(word !== bonusTarget){
+if(word !== bonusTarget){
 
-    message.innerHTML =
-      "INCORRECT";
+  message.innerHTML =
+    "INVALID WORD";
 
-    return false;
+  playSound(noSound);
 
-  }
+  return false;
+
+}
 
   const timeBonus =
     getTimeBonus();
@@ -1074,7 +1076,7 @@ function submitWord(){
       timer continues.
     */
 
-    startTimer();
+   
 
     return;
 
