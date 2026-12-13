@@ -68,8 +68,6 @@ const shuffleBtn =
 const clearBtn =
   document.getElementById("clearBtn");
 
-const submitBtn =
-  document.getElementById("submitBtn");
 
 const keySound = new Audio("key.mp3");
 keySound.preload = "auto";
@@ -154,38 +152,31 @@ fetch("words.txt")
   });
 
 
-/* ========================= */
-/* =========================
-   HIGH SCORE
-========================= */
+/* HIGH SCORE */
 
 function loadHighScore(){
-
-  if(!highScoreText)
-    return;
+  if(!highScoreText) return;
 
   highScoreText.innerText =
     localStorage.getItem("highScore") || "0";
-
 }
 
-
 function saveHighScore(points){
-
   const oldHighScore =
-    Number(
-      localStorage.getItem("highScore") || 0
-    );
+    Number(localStorage.getItem("highScore") || 0);
 
   if(points > oldHighScore){
+    localStorage.setItem("highScore", points);
 
-    localStorage.setItem(
-      "highScore",
-      points
-    );
+    const today = new Date();
 
+    const date =
+      String(today.getMonth() + 1).padStart(2, "0") + "/" +
+      String(today.getDate()).padStart(2, "0") + "/" +
+      today.getFullYear();
+
+    localStorage.setItem("highScoreDate", date);
   }
-
 }
 
 
@@ -911,10 +902,15 @@ function finishNormalRound(){
     currentRound - 1
   ] = score;
 
-  roundBtn.innerText =
-    "NEXT ROUND";
+  if(currentRound < totalRounds){
+    roundBtn.innerText =
+      "ROUND " + (currentRound + 1);
+  }else{
+    roundBtn.innerText =
+      "BONUS ROUND";
+  }
 
-roundBtn.classList.add("blink");
+  roundBtn.classList.add("blink");
 }
 
 
@@ -1175,14 +1171,19 @@ function timeUpNormalRound(){
   }
 
   message.innerHTML +=
-    "<br><br>ROUND " +
+    "<br>ROUND " +
     currentRound +
     " COMPLETE";
 
   roundBtn.innerText =
-    "NEXT ROUND";
+  "NEXT ROUND";
+
+roundBtn.classList.add("blink");
 
 }
+
+
+
 
 
 /* =========================
@@ -1285,7 +1286,7 @@ roundBtn.classList.remove("blink");
   time = 90;
 
   roundBtn.innerText =
-    "NEW GAME";
+  "SUBMIT";
 
   generateBonusRound();
 
@@ -1362,7 +1363,7 @@ function nextRound(){
     generateLetters();
 
     roundBtn.innerText =
-      "NEXT ROUND";
+  "SUBMIT";
 
     startTimer();
 
@@ -1423,18 +1424,16 @@ roundBtn.classList.remove("blink");
 
 
 /* =========================
+   /* =========================
    BUTTONS
 ========================= */
 
 if(deleteBtn){
 
   deleteBtn.onclick = () => {
-
     playActionSound();
     vibrate();
-
     deleteLetter();
-
   };
 
 }
@@ -1442,12 +1441,9 @@ if(deleteBtn){
 if(shuffleBtn){
 
   shuffleBtn.onclick = () => {
-
     playActionSound();
     vibrate();
-
     shuffleLetters();
-
   };
 
 }
@@ -1455,25 +1451,9 @@ if(shuffleBtn){
 if(clearBtn){
 
   clearBtn.onclick = () => {
-
     playActionSound();
     vibrate();
-
     clearWord();
-
-  };
-
-}
-
-if(submitBtn){
-
-  submitBtn.onclick = () => {
-
-  
-    vibrate();
-
-    submitWord();
-
   };
 
 }
@@ -1482,10 +1462,19 @@ if(roundBtn){
 
   roundBtn.onclick = () => {
 
-    playRestartSound();
     vibrate();
 
-    nextRound();
+    if(gameOver){
+
+      playRestartSound();
+      nextRound();
+
+    }else{
+
+      playSubmitSound();
+      submitWord();
+
+    }
 
   };
 
@@ -1493,12 +1482,14 @@ if(roundBtn){
 
 
 
-
 /* =========================
+   /* =========================
    START GAME
 ========================= */
 
 loadHighScore();
+
+roundBtn.innerText = "SUBMIT";
 
 generateLetters();
 

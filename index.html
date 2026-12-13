@@ -199,7 +199,10 @@ PLAY
 <section class="quickInfo">
 
 <div class="highestRow">
-HIGHSCORE: <strong id="highScore">0</strong>
+  HIGHSCORE
+  <strong id="highScore">0</strong>
+  POINTS
+  <span id="highScoreDate"></span>
 </div>
 
 </section>
@@ -467,14 +470,11 @@ updateVibration();
 /* HIGH SCORE */
 /* ========================= */
 
-const highScore =
-localStorage.getItem("highScore") || "—";
+document.getElementById("highScore").textContent =
+  localStorage.getItem("highScore") || "0";
 
-
-document.getElementById(
-"highScore"
-).textContent =
-highScore;
+document.getElementById("highScoreDate").textContent =
+  localStorage.getItem("highScoreDate") || "";
 
 /* ========================= */
 /* INSTALL APP */
