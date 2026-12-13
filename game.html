@@ -15,9 +15,13 @@ content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no,
 <link
 href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
 rel="stylesheet">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7210315701110215"
+     crossorigin="anonymous"></script>
+
 
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-QW52EWJVKH"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QW52EWJVKH">
+</script>
 
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -555,6 +559,62 @@ document.getElementById(
 "highScore"
 ).textContent =
 savedHighScore;
+
+/* ========================= */
+/* INSTALL APP */
+/* ========================= */
+
+let deferredInstallPrompt = null;
+
+window.addEventListener(
+"beforeinstallprompt",
+function(event){
+
+  event.preventDefault();
+
+  deferredInstallPrompt = event;
+
+}
+);
+
+const installBtn =
+document.getElementById("installBtn");
+
+if(installBtn){
+
+  installBtn.addEventListener(
+    "click",
+    async function(){
+
+      if(!deferredInstallPrompt){
+
+        alert(
+          "La instalación no está disponible todavía."
+        );
+
+        return;
+
+      }
+
+      deferredInstallPrompt.prompt();
+
+      await deferredInstallPrompt.userChoice;
+
+      deferredInstallPrompt = null;
+
+    }
+  );
+
+}
+
+window.addEventListener(
+"appinstalled",
+function(){
+
+  deferredInstallPrompt = null;
+
+}
+);
 
 </script>
 
